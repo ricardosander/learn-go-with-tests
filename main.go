@@ -2,15 +2,42 @@ package main
 
 import "fmt"
 
-const englishHelloPrefix = "Hello"
+const (
+	languageFrench     = "French"
+	languageSpanish    = "Spanish"
+	languagePortuguese = "Portuguese"
 
-func Hello(name string) string {
+	frenchHelloPrefix     = "Bonjour"
+	spanishHelloPrefix    = "Hola"
+	englishHelloPrefix    = "Hello"
+	portugueseHelloPrefix = "Olá"
+
+	defaultGreeingName = "World"
+)
+
+func Hello(name string, language string) string {
 	if name == "" {
-		name = "World"
+		name = defaultGreeingName
 	}
-	return fmt.Sprintf("%s, %s!", englishHelloPrefix, name)
+	helloPrefix := selectPrefix(language)
+	return fmt.Sprintf("%s, %s!", helloPrefix, name)
+}
+
+func selectPrefix(language string) (prefix string) {
+	switch language {
+	case languageSpanish:
+		prefix = spanishHelloPrefix
+	case languageFrench:
+		prefix = frenchHelloPrefix
+	case languagePortuguese:
+		prefix = portugueseHelloPrefix
+	default:
+		prefix = englishHelloPrefix
+	}
+
+	return
 }
 
 func main() {
-	fmt.Println(Hello("world"))
+	fmt.Println(Hello("world", ""))
 }
