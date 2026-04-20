@@ -37,7 +37,3 @@ func selectPrefix(language string) (prefix string) {
 
 	return
 }
-
-func main() {
-	fmt.Println(Hello("world", ""))
-}
